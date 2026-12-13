@@ -1,0 +1,264 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={When Does Latent Denoising Help a Decision?}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\emergencystretch=1em
+\newcommand{\ind}{\mathbb{I}}
+\newcommand{\R}{\mathbb{R}}
+\title{\vspace{-1.1cm}When Does Latent Denoising Help a Decision?\\
+\large An Exact-Flow Diagnostic for Adaptive Reasoning Compute}
+\author{Anonymous research draft}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Adaptive latent reasoning is often motivated by the possibility that more denoising will improve an answer. A confident or stable late trajectory, however, can still revise a correct decision into an incorrect one. We isolate this effect with a modular path-inference task and an exact conditional flow over continuous path prototypes. The initial endpoint marginal is Bayes-optimal under the correctly specified observation model, giving an explicit decision ceiling. We fit a continuation-gain controller from paired prefix and suffix outcomes and compare it with fixed depth, confidence, and stability on five independent seeds. At a validation target of four calls, the controller achieved 60.77\% in-distribution accuracy at 5.18 realized calls, versus 56.90\% at four fixed calls and 62.67\% for direct marginal decoding. The paired exact sign-flip comparison with fixed four yielded \(p=0.0625\). Under observation-noise shift the gain over fixed depth was 0.23 percentage points. The results expose a gap between more decisive latent samples and better decisions, and motivate reporting answer reversals, direct-decision controls, and achieved compute when evaluating adaptive latent reasoning.
+\end{abstract}
+\noindent\textbf{Keywords}\quad conditional flow matching, latent reasoning, optimal stopping, adaptive inference, decision accuracy
+
+\section{Introduction}
+A model can refine a continuous internal state and emit only its final answer. This can reduce the need for explicit intermediate text and can make within-trajectory revisions much easier to represent. LaDiR uses learned blocks of thought latents and an iterative flow-inspired refinement process \cite{ladir}. Its successor LaDi-RL optimizes latent exploration and text decoding with hierarchical rollouts \cite{ladirl}. The engineering promise is straightforward. However, the statistical meaning of a later answer depends on what the additional computation changes. A later state can be a better draw from a conditional generator while being a worse estimate for a zero-one decision.
+
+This distinction matters for three reasons. First, a useful reasoning trajectory can have intermediate states that should never be decoded as final answers. Second, confidence can rise because a trajectory commits to one explanation of the evidence. This does not imply that the explanation is correct. Finally, call counts can miss allocation differences. A validation-calibrated threshold may change its realized mean depth when transferred to a different dataset, or even to an independent sample from the calibration distribution.
+
+We study these mechanisms using a controlled experiment where the true decision problem and vector field are available in closed form. We can observe the answer at every prefix on the same example and noise realization, and we can compare further computation with the initial exact answer marginal. The design gives two contributions. We derive a same-information Bayes ceiling for an exact continuous path flow. We then measure how a fitted continuation policy behaves against direct decoding and same-flow stopping controls under a length transfer and a noise shift. The continuation regression is an application of established optimal-stopping methods. Our claim concerns this diagnostic and its measured behavior.
+
+\section{Related work and research gap}
+\paragraph{Text and latent representations.}
+Text reasoning externalizes intermediate states as sampled token sequences. Tree-of-Thoughts and self-evaluation-guided beam search exploit this explicit structure \cite{tree,beam}. Hidden-state methods change the interface. Coconut feeds continuous hidden states back as thoughts, CODI distills a text reasoning teacher into continuous states, and Soft Thinking uses distributions over vocabulary embeddings \cite{coconut,codi,soft}. Hybrid methods can interleave latent and textual representations \cite{tokenassorted}. These choices differ in trace auditability, how candidate alternatives are represented, and what inference operations are possible. A denoising trajectory offers repeated updates to a state. It does not establish that the state contains several faithful reasoning branches.
+
+\paragraph{Diffusion, flow, and recursive depth.}
+Continuous diffusion has been applied to controllable text generation and to learned language latents \cite{diffusionlm,latenttext}. Flow matching and stochastic interpolants provide a way to specify vector fields without solving a differential equation in each training update \cite{flow,interpolants}. Block diffusion and masked diffusion LMs differ in how they combine discrete token updates, sequence conditioning, and autoregression \cite{block,llada}. Latent recurrent-depth reasoning provides another route to extended inference without the same denoising objective \cite{recurrent,looped,mor}. A solver evaluation, a recurrent-layer application, and a generated token can have different costs even when all are counted as a step. Comparisons across these architectures need measured cost and a well-defined readout.
+
+\paragraph{Adaptive stopping.}
+Confidence-based exits are established in neural inference \cite{branchy,calm}. AdaAnchor uses anchor stability and HALO allocates refinement selectively \cite{adaanchor,halo}. Other approaches optimize latent length using reinforcement learning or select the thinking format according to compute and task requirements \cite{latstop,appleadaptive}. Compute When Worth It considers low expected benefit from further text reasoning, including currently wrong answers \cite{cww}. Prefix-optimal dynamic diffusion policies use Bellman-style values along a denoising chain for continuous control \cite{pogp}. Optimal stopping in latent diffusion has also been studied under distribution-quality objectives \cite{wustop}. Token-level commitment is another granularity of exit \cite{justintime}. These precedents make adaptive latent refinement, continuation values, and denoising optimal stopping established design ideas.
+
+\paragraph{Gap addressed here.}
+We ask what is measurable when an exact conditional flow already has an analytically optimal direct decision. The experiment separates the calibration of a stop policy from the quality of the flow, records harmful and helpful endpoint changes on paired trajectories, and uses both a direct analytic reference and realized flow calls. A supplementary literature matrix records the evidence supporting the 45 retained entries and the different evidence levels. Major external reasoning benchmarks motivate follow-on evaluation \cite{gsm,math,human,livecode}.
+
+\section{Problem formulation}
+Each example specifies a start \(s_0\in\mathbb Z_7\), two increments \(d_{i,0},d_{i,1}\) per stage, and evidence \(e_i\). Independent uniform bits \(B_i\) select increments and induce a path
+\begin{equation}
+s_i=(s_{i-1}+d_{i,B_i})\bmod 7,\qquad
+e_i\mid B_i\sim\mathcal N(2B_i-1,\sigma^2),\qquad Y=s_L.
+\label{eq:data}
+\end{equation}
+The generator samples an ordered pair of distinct nonzero increments uniformly at each stage. The latent prototype \(c_b\in\{0,1\}^{7L}\) concatenates the one-hot path states for candidate bit vector \(b\). The conditional prior over prototypes under unit observation variance is
+\begin{equation}
+\pi_b(x)\propto \exp\!\left(\sum_{i=1}^{L} e_i(2b_i-1)\right).
+\label{eq:prior}
+\end{equation}
+Several paths can share a terminal node. The greedy discrete trace independently selects the most likely bit at each stage, then executes the selected sequence. The direct endpoint marginal sums mass over all traces reaching each candidate answer. Predicting the most likely complete path and predicting the most likely endpoint therefore solve different decision problems.
+
+\section{Methodology and mathematical foundations}
+\subsection{Exact conditional path flow}
+Draw \(\epsilon\sim\mathcal N(0,I)\) and form \(Z_t=(1-t)\epsilon+t c_B\) with \(B\sim\pi(x)\). Since each prototype has norm \(\sqrt L\), its conditional mixture weight for \(t<1\) is
+\begin{equation}
+w_b(z,t,x)
+= \frac{\pi_b(x)\exp[t\langle z,c_b\rangle/(1-t)^2]}
+       {\sum_{b'}\pi_{b'}(x)\exp[t\langle z,c_{b'}\rangle/(1-t)^2]}.
+\label{eq:posterior}
+\end{equation}
+The exact conditional expectation of the interpolation velocity is
+\begin{equation}
+v_t(z,x)=\mathbb E[c_B-\epsilon\mid Z_t=z,x]
+       =\frac{\sum_b w_b(z,t,x)c_b-z}{1-t}.
+\label{eq:vel}
+\end{equation}
+This vector field defines a deterministic ODE given the initial Gaussian sample. It is the continuous-flow implementation of this study. No Brownian increments are simulated during inference. At evaluation \(j\), \(t_j=(j-1)/H\), we predict the most probable terminal node after marginalizing \(w_b(z,t_j,x)\) over compatible paths and use explicit Euler with increment \(v_{t_j}(z,x)/H\) if continuing. The experimental cap is \(H=8\). The answer at call eight reads the state at \(t=7/8\), avoiding the singular endpoint.
+
+\subsection{The direct decision bounds accuracy under correct specification}
+At \(t=0\), the mixture weights reduce to \(\pi(x)\) and the first exit agrees with the direct posterior marginal. Given \(x\), the true target is independent of the system's latent seed. Any reachable stopped answer \(A\) is a function of \(x\), the initial seed, and any independent policy randomization. Therefore
+\begin{equation}
+\Pr(A=Y\mid X=x)
+=\sum_y \Pr(A=y\mid x)\Pr(Y=y\mid x)
+\le \max_y \Pr(Y=y\mid x).
+\label{eq:bayes}
+\end{equation}
+The bound applies to in-distribution and path-transfer items generated at unit variance. It also holds as a general decision statement for the true noise-shift posterior, but the implemented direct baseline continues to use the unit-variance likelihood there. This controlled ceiling makes the experiment a diagnostic of avoidable decision degradation. A learned approximator can start below its Bayes ceiling, leaving a role for beneficial continuation.
+
+\subsection{Continuation-gain controller}
+Let \(R_j=\ind[a_j=Y]\) and let \(h_j\) contain current top probability, probability margin, entropy, one-step output drift, RMS velocity, minimum absolute evidence, and mean absolute evidence. At the first exit, the drift sentinel is one. We seek an exit \(\tau\) that maximizes \(\mathbb E[R_\tau-\lambda(\tau-1)]\). For a positive \(\lambda\), an additional call carries a cost in expected exact accuracy. With complete latent prefixes and finite horizon the ideal decision is to continue when its conditional utility exceeds that of stopping. The implementation estimates that difference with separate ridge regressions, following the same methodological family as least-squares Monte Carlo \cite{lsm}. Let \(U_{ij}\) denote the realized utility from following the fitted suffix policy from exit \(j\) on calibration example \(i\). With \(U_{iH}=R_{iH}\), fit
+\begin{equation}
+\widehat\beta_j
+=\arg\min_{\beta}\sum_i
+ \left[\beta^\top(1,h_{ij})-
+ (U_{i,j+1}-R_{ij}-\lambda)\right]^2 + \alpha\|\beta\|_2^2.
+\label{eq:ridge}
+\end{equation}
+Set \(U_{ij}=U_{i,j+1}-\lambda\) if the predicted gain is positive, otherwise \(U_{ij}=R_{ij}\). During evaluation, stop at the first nonpositive predicted gain or the cap. This can prefer to exit on an uncertain item when continued denoising is estimated to make little or negative difference. Later policies and the regressions are fitted on the same calibration fold within each seed. This reduces cost but can introduce optimism in the training targets. Separate validation and test streams assess held-out performance.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.88\linewidth]{figures/architecture.pdf}
+\caption{At a prefix, the controller sees only the current and previous diagnostic signals. Calibration uses full rollout outcomes. Online decisions exit without evaluating later prefixes.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Experimental setup}
+\paragraph{Data and splits.}
+The controlled study uses five seeds and independent random-number streams for all splits. Each seed uses 600 calibration examples, 400 validation examples, and 600 examples per test condition. In-distribution items use \(L=3\), \(s_0=0\), and unit noise. The transfer condition combines \(L=4\) with a uniform start node. It is a structurally related synthetic test, not a second public benchmark. The noise-shift condition keeps \(L=3\) and \(s_0=0\) but uses standard deviation 1.9. The model continues to assume unit noise. Multiple seeds repeat calibration, validation choices, and test sampling.
+
+\paragraph{Comparators.}
+Fixed stopping uses the same flow, readout, and common initial noise. Confidence exits when maximum answer probability clears a threshold. Stability exits once consecutive answer distributions are close in \(\ell_1\) distance. The random-exit benchmark draws an adjacent integer depth from a fitted mean. At integer targets it reduces to the corresponding fixed depth. The direct marginal and greedy discrete trace are analytic references outside the matched-flow control. They have real computational cost even though neither runs the Euler loop. We did not reproduce Coconut, Soft Thinking, LaDiR, or LaDi-RL. Their published results are excluded from the experimental tables.
+
+\paragraph{Budget tuning and ablation.}
+For each seed and method, select the grid setting minimizing absolute validation-call deviation from budget 2, 4, or 6, breaking ties by validation accuracy and then lower mean calls. The grid includes both positive prices and negative compute subsidies to probe large budgets. The primary ridge penalty is 2, and sensitivity uses 0.2 and 20 at target four. The motion ablation drops the drift and velocity inputs, retaining confidence, entropy, and evidence descriptors. The realized cost is reported alongside accuracy and may differ across methods. Because test-budget matching is imperfect, the four-call target alone does not support a compute-matched claim.
+
+\paragraph{Analysis.}
+We report average accuracy over equally sized test sets, realized average calls, two-sided seed-level \(t_4\) intervals, and exact two-sided sign-flip tests over paired seed contrasts. The sign-flip interpretation assumes symmetric paired effects under the null. With five seeds the minimum two-sided \(p\)-value is 0.0625. The comparisons are exploratory and unadjusted. We additionally measure fresh four-draw success and online CPU time on 200 items per seed and condition. Candidate construction and disk logging are excluded from online latency. The four-draw metric assumes an oracle can recognize any correct answer and should not be interpreted as a deployment selection mechanism.
+
+\section{Results and analysis}
+\subsection{Baseline comparisons}
+\begin{table}[ht]
+\centering
+\caption{Exact endpoint accuracy in percent / realized mean denoiser calls. Adaptive policies were tuned toward four validation calls. A dash indicates an analytic reference outside the denoiser loop. Five seeds, 600 test items per seed and condition.}
+\label{tab:main}
+\input{tables_main.tex}
+\end{table}
+
+On the in-distribution split, continuation gain achieved 60.77\% accuracy with 5.18 calls at the nominal target of four. Fixed four achieved 56.90\%. The paired gain was 3.87 percentage points (95\% \(t\) interval 2.36 to 5.37), with a sign-flip \(p\)-value of 0.0625. The fitted policy spent 1.18 additional calls on average, so this contrast compares a validation target and records imperfect compute matching. The direct decision achieved 62.67\% and dominated the measured adaptive policy on accuracy and calls to the denoiser. Compared with direct decoding, the paired gain contrast was \(-1.90\) points (95\% interval \(-3.86\) to \(0.06\)). The ceiling in Eq.~\ref{eq:bayes} predicts that a correctly specified exact generator cannot improve on the direct rule in expectation.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.84\linewidth]{figures/accuracy_cost.pdf}
+\caption{Mean exact accuracy against realized denoiser calls. Adaptive policies are plotted at each of three validation targets. The horizontal line is the direct marginal accuracy. Its evaluation includes posterior enumeration and no Euler evaluations.}
+\label{fig:cost}
+\end{figure}
+
+Path transfer exhibited a 4.80-point gain over fixed four (95\% interval 3.73 to 5.87, \(p=0.0625\)) at 4.34 calls. The direct marginal remained more accurate at 53.40\%. Under noise shift, the contrast against fixed four was 0.23 points (95\% interval \(-2.00\) to \(2.47\), \(p=0.8125\)). In this setting the exact vector field is exact for the modeled unit-noise distribution, which differs from the data generator. A slight positive contrast over the direct modeled answer is compatible with that misspecification and with sampling fluctuation.
+
+As a supplemental cost check we mixed two neighboring, validation-selected policies with a fixed randomization probability that gives exactly four calls in validation expectation. Test expectation still shifted. In distribution, the mixed gain policy achieved 60.91\% at 4.11 calls, a 4.01-point improvement over fixed four (95\% interval 2.64 to 5.37, \(p=0.0625\)). Under path transfer it achieved 51.76\% at 3.56 calls. Under the noise shift it achieved 37.98\% at 3.63 calls, with a paired interval spanning zero. The randomized check reduces the in-distribution budget mismatch while leaving the direct margin and the exploratory significance conclusion unchanged.
+
+\subsection{Ablation and sensitivity}
+At the nominal four-call target, the no-motion variant achieved 60.73\% and used 4.95 calls in-distribution. The gap from the full policy is small relative to variation and achieved compute drift. Confidence and stability policies had similar call counts to fixed four but lower point estimates for accuracy in-distribution. Calibration on positive or negative expected benefit differs from thresholding model decisiveness. In the present model the exact initial posterior already encodes the task evidence, constraining possible benefits from either signal. Figure~\ref{fig:ablation} reports sensitivity to both smaller and larger ridge penalties and exposes practical separability of operating points. The coarse grid can select similar policies across penalties.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.80\linewidth]{figures/ablation.pdf}
+\caption{Sensitivity of the in-distribution operating point to ridge strength and the omission of drift and velocity. Overlap indicates similar achieved accuracy and cost.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Convergence, trajectory geometry, and failures}
+Denoising steadily concentrates answer probability across the observed prefixes while mean endpoint accuracy declines. The exact conditional flow increasingly commits to one draw of the latent explanation and sharpens the answer readout for that draw. Under ambiguity, this produces decisions that diversify across samples while sacrificing single-draw Bayes accuracy. The paired reversal audit tracks wrong-to-right and right-to-wrong transitions relative to the direct rule on exactly the same examples. Consequently, a measured average can be decomposed into helpful and harmful revisions even when final accuracy alone obscures both.
+
+The PCA and UMAP are fitted jointly to early and late latent states of 120 held-out in-distribution examples, with four individual trajectories projected into that shared basis. This visualization is descriptive. Its geometry depends on the Gaussian initialization, modular path prototype and solver spacing. Neither cluster separation nor confidence growth establishes an interpretable mechanism in a pretrained language model.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.84\linewidth]{figures/convergence.pdf}
+\caption{The analytic flow sharpens the decoded endpoint probabilities while fixed-prefix exact accuracy declines in distribution. Both series use common noise and identical examples at each prefix.}
+\label{fig:convergence}
+\end{figure}
+
+\subsection{Online evaluation and efficiency}
+\IfFileExists{tables_online.tex}{
+\begin{table}[ht]
+\centering
+\caption{Fresh in-distribution latency and four-draw audit. Pass and distinct-answer share are percentages. Latency is the mean of five per-seed medians, for single-item calls excluding item setup.}
+\label{tab:online}
+\input{tables_online.tex}
+\end{table}
+The supplementary online evaluation runs the flow lazily and records time per draw. The distinct share divides the number of different terminal answers by four. A direct deterministic readout therefore has a share of 25\%. Additional answer diversity can raise pass@4 while lowering pass@1, because pass@4 credits any successful candidate in a set of four. In a real application, exploiting such diversity requires a separate verifier or selection rule.
+}{The online timing and repeated-draw analyses are reported in the repository when available.}
+
+\IfFileExists{tables_learned.tex}{
+\subsection{Learned conditional-flow stress test}
+A CPU NumPy MLP approximates the analytic family with an MLP. Its shared trunk receives padded edge encodings, evidence, latent vector, solver time, and a readout-mode indicator. A velocity head learns the interpolation flow by mean-squared error. A shared answer head learns exit classification from noisy states and direct classification from a zeroed latent and the direct-mode indicator. This provides a matched-parameter direct comparison. It does not share training data with the analytically specified model, which needs no generator fitting. All learned policies share the generator within a seed. With raw numeric inputs, the learned policies stay near the seven-way uniform baseline of 14.29\%. Continuation gain reaches 14.33\% at 4.45 calls in distribution and 12.60\% under noise shift. The direct mode reaches 14.37\% and 15.07\% in the same conditions. Although the auxiliary noisy-prefix loss decreases during training, the answer accuracy does not establish task acquisition from observed inputs. The comparison is exploratory because the small MLP, its encoding, loss weights and architecture are limited to this task family.
+\begin{table}[ht]
+\centering
+\caption{Learned CPU prototype. Entries are accuracy in percent / realized flow calls. All rows use the same learned trunk and answer head within a seed. The direct mode makes a single forward pass without Euler integration.}
+\label{tab:learned}
+\input{tables_learned.tex}
+\end{table}
+}{}
+
+
+\subsection{Exploratory structural inductive-bias control}
+In a second learned run, we appended the seven probabilities from a task-specific residue dynamic program to the model input. The added features use observed evidence and a unit-noise assumption, rather than labels. This control followed the poor raw-input result. Its first layer has seven additional inputs and all remaining training and evaluation settings are held fixed. It tests controller behavior with useful task structure supplied, without asking the MLP to rediscover modular inference from scratch.
+\begin{table}[ht]
+\centering
+\caption{Learned CPU prototype with analytic endpoint features appended. Entries show accuracy in percent / realized flow calls with the four-call nominal target.}
+\label{tab:structured}
+\input{tables_structured.tex}
+\end{table}
+The structured gain policy achieves 58.07\% at 4.17 calls in distribution. This is 2.33 points above fixed four (95\% interval 1.32 to 3.35, \(p=0.0625\)). The direct head reaches 60.63\%, and confidence reaches 58.93\% using 4.11 calls. Supplying task structure improves the learned readout considerably but does not give the learned gain controller the best accuracy--cost tradeoff here.
+
+\section{Computational complexity}
+Enumerating all candidate paths costs \(O(2^L L)\) once per example. The implementation's posterior scoring and scatter accumulation also cost \(O(2^L L + 7L)\) per call. An online trajectory of length \(J\) costs \(O(J2^L L)\), ignoring the smaller controller cost. With explicit path prototypes stored as sparse lists, live memory is \(O(2^L L + 7L)\). Full offline traces add \(O(HL)\) per example. Ridge fitting over \(N\) records and \(p\) features costs \(O(H(Np^2+p^3))\) per grid point when solved by normal equations. Additional live scoring takes \(O(p)\) per exit. A direct endpoint algorithm can propagate probability across seven residues in \(O(7L)\) time and constant-size state per stage. The enumerated direct baseline in the measurements does not exploit that optimization. This illustrates how architectural call counts can understate the true advantage of a task-specific baseline.
+
+\section{Discussion and limitations}
+The diagnostic makes the distinction between a distribution sample and an optimal action concrete. The flow can be correct as a generative model while its late per-sample answer is a degraded single decision. A useful learned reasoner may possess unknown posterior estimates, computation-constrained readouts, or information gathered from a verifier. Such settings can make later decisions better. Evidence of that benefit should include a direct or shallow reference, both directions of answer reversal, and actual budget realization.
+
+The analytic case is deliberately simple and favors the direct comparator by construction. It tests finite-horizon allocation under a known ceiling. It does not establish the generality of the ceiling's equality conditions or the utility of the proposed features on text. The model enumerates a small candidate space. The transfer changes both depth and start-state distribution and therefore does not identify their separate effects. Shift magnitude, horizon, and task structure were selected during exploratory study design. The feature space and ridge architecture are limited. Cross-fitting the continuation regression, using finer cost calibration or stochastic threshold mixtures, and collecting more independent seeds would improve the next evaluation.
+
+We ran no pretrained language-model benchmark or benchmark reproduction. Model results in this study are from synthetic generators and use exact endpoint matching. GPU throughput, peak GPU memory, and profiled FLOPs were not measured. No venue-specific policy or submission decision is implied by the article format.
+
+\section{Ethical considerations and future research}
+The synthetic data contain no personal information or third-party benchmark samples. Continuous internal states can reduce the availability of a human-readable audit trail, so the ability to stop and output an answer should be assessed alongside behavioral evaluation and external verification. Our study measures task decisions and makes no inference about internal intent or cognition. AI assistance contributed to literature triage, software, experiments, and manuscript drafting. A submitting author would need to independently review the package.
+
+A natural follow-up is to test a frozen pretrained latent reasoner whose initial readout lacks the optimal terminal posterior. Matched ablations should isolate learning a better intermediate readout, allocating extra state updates, and using external evidence. Independent calibration folds, exact validation-cost matching through policy mixtures, direct GPU timing, and a stronger optimal-stopping baseline would make that experiment more informative.
+
+\section{Conclusion}
+In a controlled exact-flow setting, deeper denoising sharpened predictions while reducing in-distribution single-answer accuracy. A fitted continuation policy retained more accuracy than several deeper exit rules at the selected operating points, but used a different realized budget and remained below the exact direct decision. The experiment gives a negative control for adaptive latent reasoning and motivates testing whether useful additional information or computation is actually available before attributing gains to more denoising.
+
+\section*{LLM usage}
+OpenAI Codex helped formulate the controlled research design, locate and interpret sources, derive and explain the mathematical model, implement and test the experiment, generate figures, and draft the manuscript and internal review. Results in this paper were computed from executed software and preserved logs. The draft has no attributed institutional affiliation.
+
+\section*{Reproducibility statement}
+The companion repository includes the generator, analytic and learned prototype source, split seeds, configurations, controller checkpoints, raw per-example outputs, table and plot scripts, and run instructions. Policies are frozen after calibration and validation. The test replay independently recomputes published analytic accuracy and call counts from saved traces. Exact versions and external comparisons are described in the package.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Algorithms and experiment settings}
+\paragraph{Offline procedure.}
+Generate independent calibration and validation splits. For every calibration record, enumerate paths, sample a latent initialization, execute eight matched-grid solver calls and save the answer and diagnostic features at every call. Loop backward over nonterminal exits. At each price, fit Eq.~\ref{eq:ridge} and form realized continuation utilities from the fitted policy. Select policies solely from validation-call deviation and validation accuracy. Persist prices, coefficients and validation operating points.
+
+\paragraph{Online procedure.}
+Observe the candidate increments and evidence. Construct their modeled path prior once. Initialize the continuous state with a Gaussian draw. For exit \(j=1,\ldots,H\), compute current mixture weights, output features, and an endpoint candidate. Return the endpoint candidate when the selected policy stops or reaches the cap. Otherwise, update the latent state with one Euler step and repeat. This keeps label information outside the online procedure.
+
+\paragraph{Price and threshold grids.}
+The analytic policy uses a price grid from \(-0.10\) to \(0.30\) in increments of 0.0125. Confidence thresholds are 0.02 to 1.02 in increments of 0.02. The stability thresholds range from \(-0.02\) to 2.0 in increments of 0.02. Fixed evaluations 1 through 8 use the same grid and prefix trajectories as the adaptive policies.
+
+\section{Supplementary figures}
+\begin{figure}[ht]
+\centering\includegraphics[width=.78\linewidth]{figures/training_loss.pdf}
+\caption{Raw-input learned flow training and validation curves. The chart summarizes five seeds. The model can infer endpoint information from the noisy latent during training even while failing to acquire a useful direct decision from the raw observed inputs.}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering\includegraphics[width=.85\linewidth]{figures/benchmark.pdf}
+\caption{Accuracy in three synthetic evaluation conditions. Adaptive parameters are chosen on in-distribution validation data for a nominal four-call budget. Error bars are seed-level \(t_4\) intervals, without multiple-comparison adjustment.}
+\end{figure}
+\begin{figure}[!ht]
+\centering\includegraphics[width=.85\linewidth]{figures/failure_transitions.pdf}
+\caption{Paired answer reversals relative to the direct decision, pooled across 3,000 in-distribution examples. The difference between recovered-error and lost-correct shares equals the net change in accuracy for each method.}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[t]{.48\linewidth}
+\includegraphics[width=\linewidth]{figures/latent_pca.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\includegraphics[width=\linewidth]{figures/latent_umap.pdf}
+\end{minipage}
+\caption{Paired states from 120 held-out seed-11 examples at exits 1 and 8. Left, PCA fit to the pooled vectors. Right, seeded Euclidean UMAP on the same vectors. Apparent clusters and distances are descriptive. The individual vector coordinates are supplementary data.}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\begin{minipage}[t]{.48\linewidth}
+\includegraphics[width=\linewidth]{figures/trajectories.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\includegraphics[width=\linewidth]{figures/scaling.pdf}
+\end{minipage}
+\caption{Left, four deterministically selected trajectories in the shared PCA basis. Large markers indicate the last observed exit. Right, median CPU time for eight flow calls, from 80 timing trials per length. Candidate generation is excluded. The candidate space doubles per additional stage.}
+\end{figure}
+\end{document}

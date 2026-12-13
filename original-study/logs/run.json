@@ -1,0 +1,24 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.11",
+  "counts": {
+    "calibration": 600,
+    "validation": 400,
+    "id": 600,
+    "cross": 600,
+    "ood": 600
+  },
+  "seeds": [
+    11,
+    29,
+    47,
+    83,
+    101
+  ],
+  "horizon": 8,
+  "target_steps": [
+    2,
+    4,
+    6
+  ]
+}

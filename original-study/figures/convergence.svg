@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Denoising confidence increases as accuracy falls</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">3,000 in-distribution test items  |  Same stochastic trajectories at each exit</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">40</text>
+<line x1="72.00" y1="234.83" x2="532.00" y2="234.83" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="237.83" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">50</text>
+<line x1="72.00" y1="204.67" x2="532.00" y2="204.67" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="207.67" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">60</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">70</text>
+<line x1="72.00" y1="144.33" x2="532.00" y2="144.33" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="147.33" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">80</text>
+<line x1="72.00" y1="114.17" x2="532.00" y2="114.17" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="117.17" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">90</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">100</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">1</text>
+<text x="137.71" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">2</text>
+<text x="203.43" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">3</text>
+<text x="269.14" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">4</text>
+<text x="334.86" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">5</text>
+<text x="400.57" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">6</text>
+<text x="466.29" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">7</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">8</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Percentage (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Flow evaluation index</text>
+<line x1="72.00" y1="199.14" x2="137.71" y2="197.60" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="137.71" y1="197.60" x2="203.43" y2="191.28" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="203.43" y1="191.28" x2="269.14" y2="176.94" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="269.14" y1="176.94" x2="334.86" y2="152.11" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="334.86" y1="152.11" x2="400.57" y2="119.61" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="400.57" y1="119.61" x2="466.29" y2="93.33" stroke="#ba501f" stroke-width="1.7"/>
+<line x1="466.29" y1="93.33" x2="532.00" y2="84.43" stroke="#ba501f" stroke-width="1.7"/>
+<circle cx="72.00" cy="199.14" r="3.5" fill="#ba501f"/>
+<circle cx="137.71" cy="197.60" r="3.5" fill="#ba501f"/>
+<circle cx="203.43" cy="191.28" r="3.5" fill="#ba501f"/>
+<circle cx="269.14" cy="176.94" r="3.5" fill="#ba501f"/>
+<circle cx="334.86" cy="152.11" r="3.5" fill="#ba501f"/>
+<circle cx="400.57" cy="119.61" r="3.5" fill="#ba501f"/>
+<circle cx="466.29" cy="93.33" r="3.5" fill="#ba501f"/>
+<circle cx="532.00" cy="84.43" r="3.5" fill="#ba501f"/>
+<line x1="72.00" y1="196.62" x2="137.71" y2="199.24" stroke="#087e78" stroke-width="1.7"/>
+<line x1="137.71" y1="199.24" x2="203.43" y2="203.96" stroke="#087e78" stroke-width="1.7"/>
+<line x1="203.43" y1="203.96" x2="269.14" y2="214.02" stroke="#087e78" stroke-width="1.7"/>
+<line x1="269.14" y1="214.02" x2="334.86" y2="222.26" stroke="#087e78" stroke-width="1.7"/>
+<line x1="334.86" y1="222.26" x2="400.57" y2="228.00" stroke="#087e78" stroke-width="1.7"/>
+<line x1="400.57" y1="228.00" x2="466.29" y2="229.50" stroke="#087e78" stroke-width="1.7"/>
+<line x1="466.29" y1="229.50" x2="532.00" y2="229.91" stroke="#087e78" stroke-width="1.7"/>
+<circle cx="72.00" cy="196.62" r="3.5" fill="#087e78"/>
+<circle cx="137.71" cy="199.24" r="3.5" fill="#087e78"/>
+<circle cx="203.43" cy="203.96" r="3.5" fill="#087e78"/>
+<circle cx="269.14" cy="214.02" r="3.5" fill="#087e78"/>
+<circle cx="334.86" cy="222.26" r="3.5" fill="#087e78"/>
+<circle cx="400.57" cy="228.00" r="3.5" fill="#087e78"/>
+<circle cx="466.29" cy="229.50" r="3.5" fill="#087e78"/>
+<circle cx="532.00" cy="229.91" r="3.5" fill="#087e78"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#ba501f"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Top answer probability</text>
+<circle cx="159.80" cy="317.00" r="3" fill="#087e78"/>
+<text x="167.80" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Endpoint accuracy</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Extra steps can repair or damage a correct decision</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">In-distribution test  |  Relative to the direct endpoint decision  |  3,000 items</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">0</text>
+<line x1="72.00" y1="234.83" x2="532.00" y2="234.83" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="237.83" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">5</text>
+<line x1="72.00" y1="204.67" x2="532.00" y2="204.67" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="207.67" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">15</text>
+<line x1="72.00" y1="144.33" x2="532.00" y2="144.33" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="147.33" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">20</text>
+<line x1="72.00" y1="114.17" x2="532.00" y2="114.17" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="117.17" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">25</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">30</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="164.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Fixed</text>
+<text x="256.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Gain</text>
+<text x="348.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Confidence</text>
+<text x="440.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Stability</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Share of all test items (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Four-call validation target</text>
+<rect x="143.12" y="225.58222222222224" width="16" height="39.41777777777776" fill="#087e78"/>
+<rect x="168.88" y="190.79" width="16" height="74.21000000000001" fill="#ba501f"/>
+<rect x="235.12" y="245.69333333333333" width="16" height="19.306666666666672" fill="#087e78"/>
+<rect x="260.88" y="234.23000000000002" width="16" height="30.769999999999982" fill="#ba501f"/>
+<rect x="327.12" y="218.34222222222223" width="16" height="46.65777777777777" fill="#087e78"/>
+<rect x="352.88" y="168.46666666666667" width="16" height="96.53333333333333" fill="#ba501f"/>
+<rect x="419.12" y="230.20777777777778" width="16" height="34.79222222222222" fill="#087e78"/>
+<rect x="444.88" y="186.76777777777778" width="16" height="78.23222222222222" fill="#ba501f"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#087e78"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Recovered error</text>
+<circle cx="125.50" cy="317.00" r="3" fill="#ba501f"/>
+<text x="133.50" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Lost correct answer</text>
+</svg>
