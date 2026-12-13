@@ -1,0 +1,5 @@
+\paragraph{Disjoint replication slice}
+Using the frozen Qwen policy on another 200 ARC-Challenge questions, depth zero reached 70.50\% and fixed depth two 70.00\%. Standard gain achieved 71.50\% at 4.40 latent steps; randomized gain achieved 71.00\% at 2.20. Its contrast with fixed depth two was 1.00 points (paired 95\% interval -1.50 to 3.50; Holm-adjusted $p=1.000$). This slice was evaluated without retraining or selecting a new interpolation.
+\paragraph{Cost audit}
+On 30 of the primary items, fixed depth two with one answer readout agreed with the scheduled-probe terminal answer on 100\% of items. It processed two continuous positions and one four-token suffix, compared with two positions and three suffixes in the scheduled-probe protocol. The independently measured median wall times were 312 and 361 ms, respectively. The comparison alternated readout order within a single warmed model context.
+The runtime reported 1123.7 MiB for the Vulkan model buffer, 112.0 MiB for the KV buffer and 235.3 MiB for compute.

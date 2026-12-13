@@ -4,7 +4,7 @@ A decision-theoretic study of adaptive latent reasoning in language models.
 
 **Authors:** Hafiz Syed Habib Ahmad Gillani, Haris, and Talha.
 
-[IEEE paper (PDF)](ieee/Research_Paper.pdf) · [LaTeX source](ieee/Research_Paper.tex) · [Experimental report](revision/Experimental_Report.md) · [Reproduction guide](revision/REPRODUCIBILITY.md)
+[IEEE paper (PDF)](ieee-polished/Research_Paper.pdf) · [LaTeX source](ieee-polished/Research_Paper.tex) · [Experimental report](revision/Experimental_Report.md) · [Reproduction guide](revision/REPRODUCIBILITY.md)
 
 ## What we measured
 
@@ -16,7 +16,8 @@ The official LaDiR checkpoint header was audited. The full LaDiR benchmark was n
 
 ## Repository map
 
-- [ieee/](ieee/) contains the IEEE manuscript, bibliography, and figures.
+- [ieee-polished/](ieee-polished/) contains the polished IEEE manuscript, bibliography, vector figures, and visual verification report.
+- [ieee/](ieee/) preserves the earlier IEEE edition.
 - [revision/](revision/) contains evaluation and analysis code, run configurations, raw predictions, results, learned checkpoints, and validation tests.
 - [original-study/](original-study/) preserves the first controlled study and its full write-up.
 - Shared source files at the repository root support the follow-up study.
@@ -29,4 +30,5 @@ From the repository root, run:
     python -B -m unittest -v test_revision
     python -B verify_raw.py
 
-See the reproduction guide for the pinned model artifacts, hardware requirements, and commands for each experiment. Third-party pretrained weights are referenced by their original identifiers and hashes. The [IEEE build notes](ieee/README.md) explain how to compile the paper.
+See the reproduction guide for the pinned model artifacts, hardware requirements, and commands for each experiment. Third-party pretrained weights are referenced by their original identifiers and hashes. The [IEEE build notes](ieee-polished/README.md) explain how to compile the paper.
+

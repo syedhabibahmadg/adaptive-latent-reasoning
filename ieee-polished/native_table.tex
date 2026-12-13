@@ -1,0 +1,19 @@
+\begin{table}[t]\centering\small
+\caption{ARC-Challenge under continuous feedback. Columns report option accuracy, mean added latent positions, and online cumulative prefix time. TinyLlama reuses the fitted Qwen policy.}
+\label{tab:native}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Qwen3-1.7B} & TinyLlama \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Policy & Acc. (\%) & Depth & Time (ms) & Acc. (\%) \\ \midrule
+Direct & 70.0 & 0.00 & 250 & 34.0 \\
+Fixed 2 & 71.0 & 2.00 & 324 & 24.0 \\
+Fixed 5 & 67.0 & 5.00 & 437 & 25.0 \\
+Gain & 70.0 & 4.47 & 417 & 25.0 \\
+Gain, randomized & 70.0 & 2.23 & 334 & 29.5 \\
+Confidence & 69.0 & 1.00 & 288 & 25.0 \\
+Stability & 68.0 & 1.66 & 312 & 24.0 \\
+Gain without motion & 70.0 & 0.00 & 250 & 34.0 \\
+Gain, confidence only & 70.0 & 0.00 & 250 & 34.0 \\
+Certified or anchor & 70.0 & 0.00 & 250 & 34.0 \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,15 @@
+\paragraph{Instrumented native runtime}
+We use llama.cpp b12973 as pinned by the installed Ollama 0.40.21 release. GPU offload runs on the Vulkan backend. A hidden-state update uses an embedding-input batch, with explicit sequence position. Option logits are measured after a temporary answer suffix. The memory sequence is rolled back to the end of the continuous context before the next latent input. Every option is scored from its single contextual token. Numeric ARC choices are relabeled to the corresponding letter with their gold index preserved.
+
+
+\paragraph{Reproducibility checkpoints}
+Standard gain uses a nearest-validation-depth grid choice. Randomized gain draws between two frozen policies selected from that grid, with fixed boundary policies if required. Question-level scored outputs are preserved. The CSV summaries include normalizations, achieved budgets, calibration, both directions of answer reversal, and paired uncertainty. No test record is used to refit a deployed controller. Bootstrap intervals treat question pairs as the resampling unit; if a convenience slice is clustered or nonrepresentative, the resulting uncertainty describes the slice under the stated model rather than benchmark-wide sampling uncertainty.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{figures/native_reversals.pdf}
+\caption{Paired repair (wrong to correct) and harm (correct to wrong) counts for Qwen3-1.7B on ARC-Challenge, each measured relative to depth zero.}
+\label{fig:reversals}
+\end{figure}
+
+\paragraph{Official LaDiR audit}
+We inspected the authored release at Git commit \texttt{5eaa5968393e5e93262bb}\allowbreak\texttt{53b867683704dd1da3a} and verified the safetensors header directly from the public model artifact with a byte-range request. It contains 830 tensor entries plus metadata and 12,744,935,424 stored BF16 elements, consistent with a 25,489,979,728-byte release. The archived header summary includes the backbone and VAE-related layout evidence. The checkpoint is much larger than available GPU memory and no verified low-memory checkpoint preserving the full authored architecture was available locally. No official LaDiR result is reported as reproduced.

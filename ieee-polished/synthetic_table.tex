@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small
+\caption{Twenty independent seeds. Entries show mean accuracy at the nominal four-step setting, except the separate direct readout.}
+\label{tab:synthetic}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Mean accuracy (\%)} \\
+\cmidrule(lr){3-5}
+Model & Policy & IID & Path transfer & Noise shift \\ \midrule
+Exact flow & Direct & 60.3 & 52.8 & 37.9 \\
+Exact flow & Fixed 4 & 55.3 & 45.7 & 37.3 \\
+Exact flow & Gain & 59.2 & 51.5 & 38.0 \\
+Learned flow & Direct & 57.8 & 42.5 & 36.5 \\
+Learned flow & Fixed 4 & 49.6 & 36.8 & 33.8 \\
+Learned flow & Gain & 53.0 & 39.0 & 35.1 \\
+\bottomrule\end{tabular}\end{table}

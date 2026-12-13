@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{Local Qwen3 open-generation results. Accuracy is based on exact scoring. Both prompts use the same generation cap within each task.}
+\label{tab:text}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c}{Mean tokens} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Task & Pairs & Direct & CoT & Direct & CoT \\ \midrule
+GSM8K & 60 & 71.7 & 35.0 & 110.3 & 211.4 \\
+MATH-500 & 60 & 25.0 & 0.0 & 212.1 & 247.8 \\
+ARC-Challenge & 24 & 75.0 & 20.8 & 9.4 & 230.1 \\
+Shortest path & 24 & 12.5 & 0.0 & 10.2 & 256.0 \\
+\bottomrule\end{tabular}\end{table}

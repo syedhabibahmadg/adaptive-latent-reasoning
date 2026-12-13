@@ -1,0 +1,184 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}
+\fi
+\usepackage{amsmath,amssymb,booktabs,graphicx,url,hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={When Thinking Makes AI Worse: A Decision-Theoretic Investigation of Adaptive Latent Reasoning in Large Language Models},
+  pdfauthor={Hafiz Syed Habib Ahmad Gillani, Haris, Talha},
+  pdfsubject={Adaptive latent reasoning and continuation decisions in pretrained language models},
+  pdfkeywords={adaptive computation, latent reasoning, large language models, optimal stopping},
+  pdflang={en}
+}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+\hyphenation{La-DiR Tiny-Llama Co-conut}
+\newsavebox{\columnfitbox}
+\newenvironment{columnfit}{\begin{lrbox}{\columnfitbox}}{%
+  \end{lrbox}%
+  \ifdim\wd\columnfitbox>\columnwidth
+    \resizebox{\columnwidth}{!}{\usebox{\columnfitbox}}%
+  \else
+    \usebox{\columnfitbox}%
+  \fi}
+
+
+\title{When Thinking Makes AI Worse:\\
+A Decision-Theoretic Investigation of Adaptive\\
+Latent Reasoning in Large Language Models}
+\author{\IEEEauthorblockN{Hafiz Syed Habib Ahmad Gillani\qquad Haris\qquad Talha}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Iterative latent computation can increase confidence without improving accuracy. We examine paired rollouts from an exact conditional flow and pretrained language models with continuous hidden-state feedback. The controlled study preserves the Bayes ceiling and adds 20 fresh seeds. We train a conditional flow on candidate evidence summaries that omit the analytic answer posterior, and evaluate text decoding on sampled GSM8K, MATH-500, ARC-Challenge, and generated shortest-path problems. On ARC-Challenge, we compare a standard continuation-gain rule with a randomized mixture whose expected validation depth matches the target exactly. \input{abstract_numbers.tex}
+With author-released CODI GPT-2 weights, six latent steps raised sampled GSM8K accuracy from 22.5\% to 40.0\%. The paired analysis distinguishes repairs from harms, measures model operations and prefix latency, and uses a fallback when validation cannot certify benefit. The claims apply to the local intervention and evaluation slices. The official LaDiR checkpoint was audited separately.
+\end{abstract}
+\begin{IEEEkeywords}
+adaptive computation, large language models, latent reasoning, optimal stopping, test-time inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+More test-time computation can improve a prediction if it changes the information available to the decision, or helps a computationally limited readout exploit information already present. A stochastic or iterative process can also make a poor decision more confident, for example when it commits to one of several explanations consistent with ambiguous evidence. This distinction is difficult to see in end-only benchmark accuracy. It matters for any controller that stops based on stability, confidence, or an estimate of the value of continuing.
+
+This paper extends an earlier controlled study with local inference on pretrained language models. We preserve the original decision-ceiling argument and its frozen experimental records. We add three layers of evidence. First, we rerun the controlled experiment with 20 disjoint seeds and train a conditional-flow model with structured candidate features that omit the analytic answer posterior. Second, we use the same prompt and option readout to compare prefixes of a frozen, quantized transformer under an explicit continuous-state intervention. Third, we separate a tuned deterministic gain rule from a validation-exact randomized interpolation and audit the paired repair and harm events that generate their performance. A simultaneous lower-bound wrapper makes the conditions for preferring the controller over a shallow anchor explicit. We use ordinary text decoding as a deployment-relevant reference on four sampled tasks.
+
+\section{Related work and claim boundaries}
+LaDiR uses a VAE to construct continuous blocks of thought and a flow-style denoiser to refine them \cite{ladir}. LaDi-RL further learns trajectory-level exploration and text realization \cite{ladirl}. Coconut passes hidden vectors back into the model, CODI distills text reasoning into continuous states, and Soft Thinking reuses mixtures of token embeddings \cite{coconut,codi,soft}. Recurrent-depth models provide a distinct way to spend additional internal compute \cite{recurrent}. The continuous-state intervention here is closest to hidden-state feedback in Coconut, but it omits that method's curriculum and checkpoint training. It is also distinct from LaDiR's learned block denoiser. We do not label the intervention as a reproduction of either model.
+
+Confidence gating and token-layer early exit predate this work \cite{calm,branchy}. AdaAnchor and HALO adapt latent refinement directly \cite{adaanchor,halo}. Budget-aware reasoning can consider the chance of correcting an already incorrect current answer \cite{cww}. Bellman-style value learning for stopping diffusion has been demonstrated in continuous control \cite{pogp}, and late-step degradation can occur in latent diffusion under a distribution-quality objective \cite{wustop}. LiTe is an especially close precedent: its linear gate reuses frozen latent-CoT models, selects thresholds on validation and evaluates confidence and stability baselines \cite{lite}. Its reference-length-derived readiness label differs from our signed observed answer changes, but linear stopping on a frozen generator is established. Prior overthinking work measures abandoned correct answers in extended text CoT \cite{overthink}. The backward regression itself closely resembles least-squares Monte Carlo \cite{lsm}. The research question here is when the intervention repairs or damages a terminal decision under explicit matching and whether a data-limited release rule can certify benefit. We make no priority claim for adaptive latent halting or a value regression.
+
+\section{Decision framework}
+Let \(A_j\) be the answer obtained by reading out prefix \(j\), \(R_j=\mathbf{1}[A_j=Y]\), and \(T\) a later exit. For any pair of decisions on the same item and trajectory,
+\begin{equation}
+\begin{aligned}
+ \mathbb{E}[R_T-R_j\mid S_j]
+ &= \Pr(R_T=1,R_j=0\mid S_j)\\
+ &\quad {}-\Pr(R_T=0,R_j=1\mid S_j).
+\end{aligned}
+\label{eq:repair}
+\end{equation}
+The identity distinguishes repair from harm. Confidence at \(j\) is a property of the current model prediction and is generally insufficient to determine either term. The expected cost-adjusted decision adds \(-\lambda\mathbb{E}[C_T-C_j\mid S_j]\). With a single common information set and a Bayes-optimal initial answer under zero-one loss, a stopped answer generated with independent seed noise cannot beat the initial answer in expectation. This statement does not assume that a frozen LLM's first answer is Bayes-optimal.
+
+\paragraph{Standard continuation gain}
+A fixed generator produces all calibration prefixes. We fit the conditional realized continuation utility minus the current correctness and price, working backwards from the last exit. At each test prefix, a positive predicted gain continues and a nonpositive gain exits. The validation choice minimizes the difference from a target mean depth, then maximizes validation accuracy. Test costs can drift. Training uses held-out trajectory labels from the calibration partition. Any validation comparisons that reuse later policy fits within the calibration fold can inherit in-sample optimism.
+
+\paragraph{Randomized budget matching}
+After fitting the standard candidate grid, choose two frozen policies bracketing the validation target and set \(w=(b-\widehat c_{\mathrm{lo}})/(\widehat c_{\mathrm{hi}}-\widehat c_{\mathrm{lo}})\). Commit to one policy before seeing its test answer, by an independent Bernoulli draw of probability \(w\). The table reports the experiment's expected accuracy and cost under that lottery by integrating over the two observed counterfactual decisions for each test item. The expectation has exactly matched validation depth; neither realized test depth nor latency is constrained by that equation. Boundary fixed policies are included to guarantee a bracket. In particular, mixing a shallow and a deep policy can preserve the shallow decision on some inputs without learning to allocate to individual cases. We report it separately from the standard gain rule.
+
+\paragraph{Conservative release}
+Let \(D_i(\pi)=R_i(\pi)-R_i(\pi_0)\in[-1,1]\) on a validation sample independent of \(M\) fixed fitted candidates. Under independent draws from the target population, a union bound and Hoeffding's inequality give simultaneous lower bounds
+\begin{equation}
+ \mathbb{E}[D(\pi)] \geq \overline{D}(\pi) -
+ \sqrt{\frac{2\log(M/\alpha)}{n}}.
+ \label{eq:certificate}
+\end{equation}
+The bounds hold with probability at least \(1-\alpha\). A rule can use any policy whose bound is nonnegative and otherwise retain the anchor. The result does not transfer under arbitrary distribution shift, and a deterministic convenience slice does not establish the sampling premise for the full benchmark. We report whether this deliberately conservative diagnostic certifies any of the measured candidates.
+
+\section{Evaluation design}
+\paragraph{Preserved and extended controlled study}
+The analytic path generator observes noisy binary edge evidence on a modular graph. It assigns a known posterior to candidate trajectories and uses a continuous Gaussian interpolation to form an exact conditional velocity. The direct answer marginal is Bayes-optimal under unit observation noise. We preserved the original five-seed run and started 20 new independent calibration and test streams. Each new stream uses 300 calibration, 200 validation, and 300 records per test condition. The longer-path test changes stage count and randomizes the start, while the noise-shift test changes the generating standard deviation from 1 to 1.9. We also train a width-96 CPU MLP approximating a conditional flow for 600 updates on 5,000 fresh examples per seed. Its per-residue features summarize feasible candidate counts, maximum evidence and mean evidence; they omit the analytic posterior and the analytic answer. The endpoint is learned from supervision. The prior raw-input and analytic-feature variants remain in the original archive.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/native_architecture.pdf}
+\caption{Frozen-transformer intervention at each latent prefix. The answer readout probes option tokens using a temporary suffix and rolls back its cache entries. If the controller continues, the RMS-scaled hidden state is appended at the next position. Otherwise, the current option is returned.}
+\label{fig:architecture}
+\end{figure*}
+
+\paragraph{Frozen transformer intervention} Figure~\ref{fig:architecture} traces the online intervention.
+The primary pretrained checkpoint is local Qwen3-1.7B, Q4\_K\_M; TinyLlama is a frozen transfer comparator. Using the same decoder and a fixed answer-option suffix within each model, start with the prompt's last hidden output. At depth \(j+1\), inject the previous hidden output as a continuous input at the next position after scaling it to a fixed RMS, preserving the key--value cache of the main trajectory. Read the restricted probabilities of option-label tokens from the answer suffix at each prefix, then roll back that suffix from the cache. We consider depths zero through five. The main feedback RMS is 0.15 and a held-out intervention audit uses 0.05. We use open-ended normal text decoding separately and do not put a restricted ARC option scorer into the same latency or accuracy column as an unconstrained generator. The hidden input contains no generated answer token. The frozen checkpoint was trained as a language model and was not optimized for this intervention.
+
+\paragraph{Datasets and controls}
+The local native experiment uses 100 ARC-Challenge training rows, deterministically split into controller fit and validation, and the first 100 test records returned by the dataset API \cite{arc}. Test labels do not select policies. Text baselines use content-independent hash selection within the available benchmark source slices. The public tasks are GSM8K \cite{gsm}, MATH-500 \cite{lightman}, and ARC-Challenge. The fourth task generates weighted directed graphs and checks shortest-path cost with a reference solver. The text protocols compare direct-answer prompting and explicit chain-of-thought prompting \cite{wei}. Sampling uses greedy generation and retains truncations and malformed outputs. The artifact includes exact selected IDs and scoring code. We retained a short unequal-cap run and carried its separate equal-cap comparison from 24 per task to 60 examples each on the two mathematical tasks as a follow-up. MATH-500 string and simple numeric normalization is conservative. It can miss mathematically equivalent symbolic expressions. Pretraining overlap was not audited.
+
+\paragraph{Budget, latency, and statistics}
+We report continuation steps, model positions processed after prefill including trial readouts, and measured wall time for online prefix execution. Diagnostic rollout prefixes incur readout costs. Thus the same replay schedule compares controllers fairly, but overestimates the cost of a fixed-depth implementation that reads exactly once. Runtime-reported Vulkan buffer sizes give known GPU allocations. These measurements do not give accelerator floating-point operation counts. The principal four-policy family on ARC consists of gain, randomized gain, confidence and stability contrasted with fixed depth two, with Holm corrections within model. Discrete comparisons use paired exact McNemar tests, randomized expected scores use a paired Monte Carlo sign-flip test, and percentile intervals bootstrap question-level pairs. Seed-based intervals on controlled runs resample independent calibration/experiment streams. Randomized policy draws and deterministic pretrained prefixes are not extra independent LLM seeds. The post-design power approximation is computed from the discordance rate and explicitly describes its assumptions.
+
+\section{Results}
+\subsection{Text benchmark results}
+\input{text_table.tex}
+Table~\ref{tab:text} and Fig.~\ref{fig:comparisons}(b) summarize the open-generation comparisons.
+The direct and CoT protocols differ in prompting, and the short protocol also differs in generation cap. The equal-cap audit gives both prompts the same maximum number of generated tokens; actual token utilization remains in the results CSV. Length termination is a prominent source of errors and a confound in interpreting short-run CoT comparisons. A recorded strict sensitivity score rejects answers that happen to match an intermediate number in a truncated reply without a final marker.
+
+\subsection{Pretrained latent feedback on ARC-Challenge}
+\input{native_table.tex}
+Table~\ref{tab:native} summarizes the primary policies. Figure~\ref{fig:comparisons}(a) shows accuracy against achieved depth.
+\input{native_results.tex}
+\IfFileExists{replication_results.tex}{\input{replication_results.tex}}{}
+Figure~\ref{fig:prefix} shows the difference between average restricted confidence and observed accuracy. At depth five, four Qwen answers were repaired and seven were damaged relative to depth zero. Depth-zero restricted confidence averaged 93.4\% at 70\% accuracy, and depth-five confidence averaged 93.3\% at 67\% accuracy. High certainty therefore persisted through both directions of answer change (Fig.~\ref{fig:reversals}). Figure~\ref{fig:projections} summarizes the observed hidden-state geometry. The planning-scale power calculation uses the primary depth-zero versus depth-two discordance of 7\% as a variance scenario. With a two-sided family allowance of 0.0125, the approximate minimum detectable difference at 80\% power for 100 paired examples is 8.8 percentage points. The same approximation needs about 1,951 paired examples for a two-point effect. These calculations are scenario-based, not a test of statistical significance. For calibration, top-label Brier error and bin-weighted expected calibration error describe the winners on the sampled choices; they do not establish linguistic calibration. Cross-model transfer freezes the Qwen controller and applies it to TinyLlama features without using TinyLlama test labels to retune. The same comparison tests transport across a substantially different initial answer quality and latent dynamics. The certificate uses the validation slice and retains the anchor whenever the bound is inconclusive.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/native_prefix.pdf}
+\caption{Pretrained-model ARC-Challenge prefix decisions and confidence. Each curve follows the same questions and restricted answer readout across continuous-state feedback depths.}
+\label{fig:prefix}
+\end{figure}
+
+\subsection{Twenty-seed replication and learned task acquisition}
+\input{synthetic_table.tex}
+Table~\ref{tab:synthetic} summarizes endpoint accuracy across the three controlled conditions.
+\input{synthetic_results.tex}
+\IfFileExists{synthetic_budget_results.tex}{\input{synthetic_budget_results.tex}}{}
+The synthetic comparisons use matched architecture within each run. Any gain relative to a later fixed depth is interpreted together with actual mean depth and the direct control. The candidate-feature flow can learn meaningful endpoint decisions. Its structural encoder is a designed prior, and it still enumerates candidate paths. Thus above-random success does not justify claims about general compositional inference from raw features alone. Under the correctly specified analytic model, changing the decoded answer may help particular examples while yielding nonpositive mean improvement against the exact direct decision.
+
+\input{codi_results.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/codi_prefix.pdf}
+\caption{Exact answer accuracy by latent depth on the 40 sampled GSM8K questions using author-trained CODI GPT-2 weights. The comparison with untuned Qwen feedback on ARC is descriptive.}
+\label{fig:codi}
+\end{figure}
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{figures/native_pca.pdf}\par
+  \small (a) Pooled PCA
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{figures/native_umap.pdf}\par
+  \small (b) Seeded UMAP
+\end{minipage}
+\caption{Two projections of the same logged 128-coordinate hidden-state subset, at depths 0 and 5 on 40 held-out ARC-Challenge questions. The projections describe hidden-output geometry.}
+\label{fig:projections}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{figures/native_cost.pdf}\par
+  \small (a) Restricted option readout
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}
+  \centering\includegraphics[width=\linewidth]{figures/text_benchmarks.pdf}\par
+  \small (b) Open text generation
+\end{minipage}
+\caption{(a) ARC-Challenge accuracy against achieved latent depth under the same prefix and probe schedule. (b) Direct and chain-of-thought exact accuracy on four text-generation tasks with equal maximum generation caps within each task. The panels represent distinct readout protocols.}
+\label{fig:comparisons}
+\end{figure*}
+\section{Discussion and limitations}
+A model may grow more confident by amplifying an arbitrary direction introduced by a hidden-state intervention. That effect is distinct from learning to process evidence better. The sign of continuation benefit is an empirical question even when the initial model is weak. Aggregate accuracy hides this by conflating the incidence of helpful and harmful revisions. In the analytic setting where the exact marginal is known, \eqref{eq:repair} gives a negative control. In a pretrained model, the same accounting reveals the opportunity for genuine repair without asserting the source of a particular improvement.
+
+The primary LLM experiment uses two small, quantized local models, one convenience slice of ARC questions, and an untrained feedback adapter. Costs and calibration need replication in trained latent models and full benchmark splits. The text results are sampled baselines, and their compute is not directly interchangeable with hidden-state steps. The limited held-out set cannot certify small benefits or small degradation. The original pretrained 8B LaDiR code weights require a separate feasible runtime, making official benchmark reproduction a remaining task. Hardware counters and cross-model inferences about FLOPs remain unavailable. User-selected models and datasets may require additional licensing or access checks for redistribution; our source records the exact local model identifiers instead of redistributing Ollama weights.
+
+\section{Conclusion}
+A direct decision, a tuned gain policy and a validation-budget-matched lottery answer different questions. The controlled experiments and the pretrained intervention demonstrate why they must be reported separately. Combining signed answer changes with observed compute and confidence yields a diagnostic that can detect harm from more internal reasoning, while uncertainty-aware fallback makes the limits of evidence explicit. The study supports claims about the evaluated interventions and benchmark slices.
+
+\section*{Reproducibility and LLM usage}
+The companion archive records the prior package hashes, official implementation commit, hardware and runtimes, selected benchmark records, raw time-stamped predictions, learned-flow checkpoints, frozen controller coefficients, and file generation commands. Generative AI contributed to literature discovery, methodology, software implementation, experiments, reporting, and drafting. All numbers in tables are computed from archived executions.
+
+\appendices
+\section{Analytic conditional flow}
+For each permitted modular path \(b\), let \(c_b\) concatenate one-hot visited nodes and \(\pi_b(x)\) be the unit-noise model posterior based on signed edge evidence. Draw \(\epsilon\sim\mathcal N(0,I)\), set \(Z_t=(1-t)\epsilon+t c_B\) and use \(B\sim\pi(x)\). The conditional posterior weights are proportional to \(\pi_b(x)\exp(t\langle z,c_b\rangle/(1-t)^2)\), because the prototypes have equal squared norms. Conditional expectation of the linear interpolation's velocity gives \((\sum_b w_b c_b-z)/(1-t)\). At zero time the initial synthetic draw is independent of the answer conditional on the observed evidence. Under the correctly specified observation model any such randomized decision can only form a convex combination of the true endpoint probabilities, so the maximum direct endpoint probability upper bounds expected single-answer accuracy.
+
+\section{Controller, measurement and publication artifacts}
+\input{supplementary.tex}
+\IEEEtriggeratref{11}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
