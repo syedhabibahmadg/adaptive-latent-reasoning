@@ -1,0 +1,29 @@
+{
+  "header_bytes": 108872,
+  "tensor_entries": 831,
+  "parameter_elements_by_dtype": {
+    "BF16": 12744935424
+  },
+  "sample_keys": [
+    "__metadata__",
+    "backbone_llm.lm_head.weight",
+    "backbone_llm.model.embed_tokens.weight",
+    "backbone_llm.model.layers.0.input_layernorm.weight",
+    "backbone_llm.model.layers.0.mlp.down_proj.weight",
+    "backbone_llm.model.layers.0.mlp.gate_proj.weight",
+    "backbone_llm.model.layers.0.mlp.up_proj.weight",
+    "backbone_llm.model.layers.0.post_attention_layernorm.weight",
+    "backbone_llm.model.layers.0.self_attn.k_norm.weight",
+    "backbone_llm.model.layers.0.self_attn.k_proj.weight",
+    "backbone_llm.model.layers.0.self_attn.o_proj.weight",
+    "backbone_llm.model.layers.0.self_attn.q_norm.weight",
+    "backbone_llm.model.layers.0.self_attn.q_proj.weight",
+    "backbone_llm.model.layers.0.self_attn.v_proj.weight",
+    "backbone_llm.model.layers.1.input_layernorm.weight",
+    "backbone_llm.model.layers.1.mlp.down_proj.weight",
+    "backbone_llm.model.layers.1.mlp.gate_proj.weight",
+    "backbone_llm.model.layers.1.mlp.up_proj.weight",
+    "backbone_llm.model.layers.1.post_attention_layernorm.weight",
+    "backbone_llm.model.layers.1.self_attn.k_norm.weight"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "runtime": "Ollama version 0.40.21 / llama.cpp b12973",
+  "backend": "Vulkan",
+  "gpu": "NVIDIA GeForce GTX 1660 Ti",
+  "driver": "517.00",
+  "buffer_allocations": {
+    "qwen-latent-main": {
+      "model_mib": 1123.71,
+      "KV_mib": 112.0,
+      "compute_mib": 235.32,
+      "layer_offload": "offloaded 29/29 layers"
+    },
+    "tiny-latent-transfer": {
+      "model_mib": 571.37,
+      "KV_mib": 22.0,
+      "compute_mib": 59.64,
+      "layer_offload": "offloaded 23/23 layers"
+    },
+    "qwen-latent-low-scale": {
+      "model_mib": 1123.71,
+      "KV_mib": 112.0,
+      "compute_mib": 235.32,
+      "layer_offload": "offloaded 29/29 layers"
+    },
+    "qwen-fixed2-one-readout": {
+      "model_mib": 1123.71,
+      "KV_mib": 112.0,
+      "compute_mib": 235.32,
+      "layer_offload": "offloaded 29/29 layers"
+    }
+  },
+  "board_samples": 48,
+  "board_memory_low_mib": 2215,
+  "board_memory_high_mib": 3791,
+  "note": "Device-wide samples include desktop use and may include concurrent processes. Buffer allocations describe the native runtime, but are not exhaustive process peak memory."
+}

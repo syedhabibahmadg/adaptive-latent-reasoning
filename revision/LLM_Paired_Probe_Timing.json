@@ -1,0 +1,10 @@
+{
+  "items": 30,
+  "answer_agreement": 1,
+  "median_terminal_only_ms": 312.4343,
+  "median_all_probes_ms": 361.1183,
+  "median_paired_ms_difference": 47.11435,
+  "max_probability_delta": 0.0,
+  "warmup_questions": 3,
+  "same_context": true
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "Mercury_7250058",
+    "at_zero": "B",
+    "at_five": "C",
+    "gold": "B",
+    "confidence_zero": 0.766481594088326,
+    "confidence_five": 0.6182077688996594
+  },
+  {
+    "id": "Mercury_SC_407400",
+    "at_zero": "C",
+    "at_five": "D",
+    "gold": "C",
+    "confidence_zero": 0.7836239315231478,
+    "confidence_five": 0.527222200794647
+  },
+  {
+    "id": "Mercury_7094290",
+    "at_zero": "A",
+    "at_five": "C",
+    "gold": "C",
+    "confidence_zero": 0.6688221833726079,
+    "confidence_five": 0.7045825419278565
+  },
+  {
+    "id": "MCAS_2002_8_11",
+    "at_zero": "B",
+    "at_five": "C",
+    "gold": "C",
+    "confidence_zero": 0.6097490014032284,
+    "confidence_five": 0.6382905579993765
+  },
+  {
+    "id": "Mercury_7218820",
+    "at_zero": "B",
+    "at_five": "C",
+    "gold": "B",
+    "confidence_zero": 0.6656190576432367,
+    "confidence_five": 0.539293696549995
+  },
+  {
+    "id": "Mercury_412202",
+    "at_zero": "B",
+    "at_five": "D",
+    "gold": "B",
+    "confidence_zero": 0.4741307185839893,
+    "confidence_five": 0.5888464287599068
+  },
+  {
+    "id": "ACTAAP_2014_5_8",
+    "at_zero": "B",
+    "at_five": "C",
+    "gold": "B",
+    "confidence_zero": 0.7201702701589646,
+    "confidence_five": 0.994636004740551
+  },
+  {
+    "id": "Mercury_LBS11018",
+    "at_zero": "B",
+    "at_five": "A",
+    "gold": "A",
+    "confidence_zero": 0.49493457913716454,
+    "confidence_five": 0.43865326586485076
+  },
+  {
+    "id": "Mercury_7139878",
+    "at_zero": "C",
+    "at_five": "D",
+    "gold": "C",
+    "confidence_zero": 0.6725593443915012,
+    "confidence_five": 0.6353038901106778
+  },
+  {
+    "id": "Mercury_7011323",
+    "at_zero": "B",
+    "at_five": "A",
+    "gold": "A",
+    "confidence_zero": 0.6907564103864997,
+    "confidence_five": 0.6901272105146988
+  },
+  {
+    "id": "Mercury_SC_401116",
+    "at_zero": "B",
+    "at_five": "A",
+    "gold": "B",
+    "confidence_zero": 0.9992776447282841,
+    "confidence_five": 0.7950343076222379
+  }
+]

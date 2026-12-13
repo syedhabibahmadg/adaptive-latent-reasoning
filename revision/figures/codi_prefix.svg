@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Early trained latent computation improves GSM8K accuracy</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">Author CODI GPT-2 weights  |  Local CPU port  |  40 held-out questions</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">0</text>
+<line x1="72.00" y1="234.83" x2="532.00" y2="234.83" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="237.83" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10</text>
+<line x1="72.00" y1="204.67" x2="532.00" y2="204.67" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="207.67" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">20</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">30</text>
+<line x1="72.00" y1="144.33" x2="532.00" y2="144.33" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="147.33" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">40</text>
+<line x1="72.00" y1="114.17" x2="532.00" y2="114.17" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="117.17" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">50</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">60</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">0</text>
+<text x="148.67" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">1</text>
+<text x="225.33" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">2</text>
+<text x="302.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">3</text>
+<text x="378.67" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">4</text>
+<text x="455.33" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">5</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">6</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Exact endpoint accuracy (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Continuous decoded positions</text>
+<line x1="72.00" y1="197.12" x2="148.67" y2="189.58" stroke="#087e78" stroke-width="1.7"/>
+<line x1="148.67" y1="189.58" x2="225.33" y2="151.88" stroke="#087e78" stroke-width="1.7"/>
+<line x1="225.33" y1="151.88" x2="302.00" y2="129.25" stroke="#087e78" stroke-width="1.7"/>
+<line x1="302.00" y1="129.25" x2="378.67" y2="136.79" stroke="#087e78" stroke-width="1.7"/>
+<line x1="378.67" y1="136.79" x2="455.33" y2="136.79" stroke="#087e78" stroke-width="1.7"/>
+<line x1="455.33" y1="136.79" x2="532.00" y2="144.33" stroke="#087e78" stroke-width="1.7"/>
+<circle cx="72.00" cy="197.12" r="3.5" fill="#087e78"/>
+<circle cx="148.67" cy="189.58" r="3.5" fill="#087e78"/>
+<circle cx="225.33" cy="151.88" r="3.5" fill="#087e78"/>
+<circle cx="302.00" cy="129.25" r="3.5" fill="#087e78"/>
+<circle cx="378.67" cy="136.79" r="3.5" fill="#087e78"/>
+<circle cx="455.33" cy="136.79" r="3.5" fill="#087e78"/>
+<circle cx="532.00" cy="144.33" r="3.5" fill="#087e78"/>
+</svg>

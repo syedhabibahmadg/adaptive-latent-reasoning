@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Early and late Qwen hidden outputs</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">Pooled PCA on a logged 128-coordinate subset   |   40 held-out ARC-Challenge questions</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">-8.0</text>
+<line x1="72.00" y1="219.75" x2="532.00" y2="219.75" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="222.75" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">3.8</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">15.5</text>
+<line x1="72.00" y1="129.25" x2="532.00" y2="129.25" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="132.25" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">27.2</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">39.0</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">-46.0</text>
+<text x="187.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">-18.0</text>
+<text x="302.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">10.0</text>
+<text x="417.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">38.0</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">66.0</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">PC 2 (2.3% explained)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">PC 1 (91.0% explained)</text>
+<circle cx="399.38" cy="234.91" r="3" fill="#6b7688"/>
+<circle cx="395.49" cy="247.59" r="3" fill="#6b7688"/>
+<circle cx="400.04" cy="246.74" r="3" fill="#6b7688"/>
+<circle cx="406.45" cy="239.83" r="3" fill="#6b7688"/>
+<circle cx="376.18" cy="211.81" r="3" fill="#6b7688"/>
+<circle cx="399.02" cy="254.48" r="3" fill="#6b7688"/>
+<circle cx="398.84" cy="247.21" r="3" fill="#6b7688"/>
+<circle cx="403.00" cy="249.55" r="3" fill="#6b7688"/>
+<circle cx="401.21" cy="241.76" r="3" fill="#6b7688"/>
+<circle cx="410.68" cy="245.72" r="3" fill="#6b7688"/>
+<circle cx="411.33" cy="243.87" r="3" fill="#6b7688"/>
+<circle cx="398.54" cy="254.97" r="3" fill="#6b7688"/>
+<circle cx="377.33" cy="220.72" r="3" fill="#6b7688"/>
+<circle cx="395.20" cy="226.61" r="3" fill="#6b7688"/>
+<circle cx="404.27" cy="239.79" r="3" fill="#6b7688"/>
+<circle cx="399.20" cy="246.25" r="3" fill="#6b7688"/>
+<circle cx="397.72" cy="252.21" r="3" fill="#6b7688"/>
+<circle cx="403.10" cy="240.18" r="3" fill="#6b7688"/>
+<circle cx="402.49" cy="230.75" r="3" fill="#6b7688"/>
+<circle cx="408.57" cy="244.27" r="3" fill="#6b7688"/>
+<circle cx="398.34" cy="251.02" r="3" fill="#6b7688"/>
+<circle cx="380.71" cy="225.67" r="3" fill="#6b7688"/>
+<circle cx="392.19" cy="256.59" r="3" fill="#6b7688"/>
+<circle cx="362.54" cy="210.77" r="3" fill="#6b7688"/>
+<circle cx="438.89" cy="230.46" r="3" fill="#6b7688"/>
+<circle cx="400.51" cy="242.27" r="3" fill="#6b7688"/>
+<circle cx="403.14" cy="253.27" r="3" fill="#6b7688"/>
+<circle cx="395.97" cy="216.05" r="3" fill="#6b7688"/>
+<circle cx="405.40" cy="249.13" r="3" fill="#6b7688"/>
+<circle cx="404.40" cy="250.36" r="3" fill="#6b7688"/>
+<circle cx="395.73" cy="252.13" r="3" fill="#6b7688"/>
+<circle cx="402.22" cy="247.82" r="3" fill="#6b7688"/>
+<circle cx="404.67" cy="247.38" r="3" fill="#6b7688"/>
+<circle cx="389.69" cy="257.34" r="3" fill="#6b7688"/>
+<circle cx="412.88" cy="216.45" r="3" fill="#6b7688"/>
+<circle cx="398.57" cy="251.52" r="3" fill="#6b7688"/>
+<circle cx="406.09" cy="248.80" r="3" fill="#6b7688"/>
+<circle cx="399.39" cy="228.00" r="3" fill="#6b7688"/>
+<circle cx="373.27" cy="261.71" r="3" fill="#6b7688"/>
+<circle cx="383.93" cy="257.45" r="3" fill="#6b7688"/>
+<circle cx="81.14" cy="238.60" r="3" fill="#087e78"/>
+<circle cx="83.88" cy="233.94" r="3" fill="#087e78"/>
+<circle cx="163.49" cy="214.42" r="3" fill="#087e78"/>
+<circle cx="98.25" cy="229.89" r="3" fill="#087e78"/>
+<circle cx="88.89" cy="233.88" r="3" fill="#087e78"/>
+<circle cx="120.25" cy="248.86" r="3" fill="#087e78"/>
+<circle cx="83.42" cy="237.70" r="3" fill="#087e78"/>
+<circle cx="108.95" cy="233.15" r="3" fill="#087e78"/>
+<circle cx="88.21" cy="234.69" r="3" fill="#087e78"/>
+<circle cx="91.15" cy="233.60" r="3" fill="#087e78"/>
+<circle cx="92.05" cy="235.33" r="3" fill="#087e78"/>
+<circle cx="95.49" cy="233.00" r="3" fill="#087e78"/>
+<circle cx="74.78" cy="238.45" r="3" fill="#087e78"/>
+<circle cx="98.04" cy="228.91" r="3" fill="#087e78"/>
+<circle cx="85.47" cy="240.14" r="3" fill="#087e78"/>
+<circle cx="531.76" cy="86.69" r="3" fill="#087e78"/>
+<circle cx="149.90" cy="205.94" r="3" fill="#087e78"/>
+<circle cx="100.30" cy="231.33" r="3" fill="#087e78"/>
+<circle cx="91.49" cy="234.05" r="3" fill="#087e78"/>
+<circle cx="128.61" cy="217.64" r="3" fill="#087e78"/>
+<circle cx="96.85" cy="231.75" r="3" fill="#087e78"/>
+<circle cx="75.33" cy="236.64" r="3" fill="#087e78"/>
+<circle cx="83.98" cy="237.22" r="3" fill="#087e78"/>
+<circle cx="77.69" cy="240.88" r="3" fill="#087e78"/>
+<circle cx="133.25" cy="244.91" r="3" fill="#087e78"/>
+<circle cx="167.01" cy="211.59" r="3" fill="#087e78"/>
+<circle cx="413.98" cy="168.82" r="3" fill="#087e78"/>
+<circle cx="124.44" cy="205.08" r="3" fill="#087e78"/>
+<circle cx="94.35" cy="234.29" r="3" fill="#087e78"/>
+<circle cx="99.64" cy="243.67" r="3" fill="#087e78"/>
+<circle cx="87.50" cy="236.08" r="3" fill="#087e78"/>
+<circle cx="96.77" cy="229.85" r="3" fill="#087e78"/>
+<circle cx="89.24" cy="238.15" r="3" fill="#087e78"/>
+<circle cx="82.82" cy="238.41" r="3" fill="#087e78"/>
+<circle cx="78.87" cy="241.15" r="3" fill="#087e78"/>
+<circle cx="139.45" cy="219.35" r="3" fill="#087e78"/>
+<circle cx="175.63" cy="206.03" r="3" fill="#087e78"/>
+<circle cx="100.57" cy="235.57" r="3" fill="#087e78"/>
+<circle cx="130.28" cy="235.40" r="3" fill="#087e78"/>
+<circle cx="134.54" cy="236.84" r="3" fill="#087e78"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#6b7688"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Depth zero</text>
+<circle cx="101.00" cy="317.00" r="3" fill="#087e78"/>
+<text x="109.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Depth five</text>
+</svg>
