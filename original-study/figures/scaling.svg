@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Exact path enumeration scales exponentially</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">CPU microbenchmark  |  Eight flow calls per item  |  80 timing trials per depth</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10^1</text>
+<line x1="72.00" y1="219.75" x2="532.00" y2="219.75" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="222.75" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10^2</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10^3</text>
+<line x1="72.00" y1="129.25" x2="532.00" y2="129.25" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="132.25" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10^4</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">10^5</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">1</text>
+<text x="137.71" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">2</text>
+<text x="203.43" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">3</text>
+<text x="269.14" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">4</text>
+<text x="334.86" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">5</text>
+<text x="400.57" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">6</text>
+<text x="466.29" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">7</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">8</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Median wall time (log10 microseconds)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Path length (stages)</text>
+<line x1="72.00" y1="210.46" x2="137.71" y2="203.55" stroke="#245e94" stroke-width="1.7"/>
+<line x1="137.71" y1="203.55" x2="203.43" y2="195.47" stroke="#245e94" stroke-width="1.7"/>
+<line x1="203.43" y1="195.47" x2="269.14" y2="182.96" stroke="#245e94" stroke-width="1.7"/>
+<line x1="269.14" y1="182.96" x2="334.86" y2="173.83" stroke="#245e94" stroke-width="1.7"/>
+<line x1="334.86" y1="173.83" x2="400.57" y2="162.65" stroke="#245e94" stroke-width="1.7"/>
+<line x1="400.57" y1="162.65" x2="466.29" y2="151.88" stroke="#245e94" stroke-width="1.7"/>
+<line x1="466.29" y1="151.88" x2="532.00" y2="141.75" stroke="#245e94" stroke-width="1.7"/>
+<circle cx="72.00" cy="210.46" r="3.5" fill="#245e94"/>
+<circle cx="137.71" cy="203.55" r="3.5" fill="#245e94"/>
+<circle cx="203.43" cy="195.47" r="3.5" fill="#245e94"/>
+<circle cx="269.14" cy="182.96" r="3.5" fill="#245e94"/>
+<circle cx="334.86" cy="173.83" r="3.5" fill="#245e94"/>
+<circle cx="400.57" cy="162.65" r="3.5" fill="#245e94"/>
+<circle cx="466.29" cy="151.88" r="3.5" fill="#245e94"/>
+<circle cx="532.00" cy="141.75" r="3.5" fill="#245e94"/>
+</svg>

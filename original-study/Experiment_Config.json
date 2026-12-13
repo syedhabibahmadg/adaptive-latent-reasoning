@@ -1,0 +1,27 @@
+{
+  "seeds": [11, 29, 47, 83, 101],
+  "analytic": {
+    "calibration_examples_per_seed": 600,
+    "validation_examples_per_seed": 400,
+    "test_examples_per_seed_per_split": 600,
+    "horizon": 8,
+    "budget_targets": [2, 4, 6],
+    "ridge_penalties": [0.2, 2.0, 20.0],
+    "model_noise_sd": 1.0,
+    "noise_shift_sd": 1.9,
+    "id_stages": 3,
+    "transfer_stages": 4
+  },
+  "online": {
+    "test_examples_per_seed_per_split": 200,
+    "latent_draws": 4
+  },
+  "learned": {
+    "training_examples_per_seed": 6000,
+    "gradient_updates": 900,
+    "batch_size": 128,
+    "width": 96,
+    "learning_rate": 0.002,
+    "cpu_threads": 3
+  }
+}

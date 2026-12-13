@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Endpoint accuracy across distribution shifts</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">Four-call validation target  |  Error bars are seed-level 95% t intervals</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">30</text>
+<line x1="72.00" y1="219.75" x2="532.00" y2="219.75" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="222.75" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">40</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">50</text>
+<line x1="72.00" y1="129.25" x2="532.00" y2="129.25" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="132.25" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">60</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">70</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="187.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">In distribution</text>
+<text x="302.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Path transfer</text>
+<text x="417.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Noise shift</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Exact endpoint accuracy (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Test condition</text>
+<line x1="162.85" y1="123.22" x2="162.85" y2="111.15" stroke="#754c9a" stroke-width="1.4"/>
+<line x1="159.85" y1="123.22" x2="165.85" y2="123.22" stroke="#754c9a" stroke-width="1"/>
+<line x1="159.85" y1="111.15" x2="165.85" y2="111.15" stroke="#754c9a" stroke-width="1"/>
+<circle cx="162.85" cy="117.18" r="4" fill="#754c9a"/>
+<line x1="174.93" y1="150.30" x2="174.93" y2="136.25" stroke="#6b7688" stroke-width="1.4"/>
+<line x1="171.93" y1="150.30" x2="177.93" y2="150.30" stroke="#6b7688" stroke-width="1"/>
+<line x1="171.93" y1="136.25" x2="177.93" y2="136.25" stroke="#6b7688" stroke-width="1"/>
+<circle cx="174.93" cy="143.28" r="4" fill="#6b7688"/>
+<line x1="187.00" y1="129.50" x2="187.00" y2="122.06" stroke="#087e78" stroke-width="1.4"/>
+<line x1="184.00" y1="129.50" x2="190.00" y2="129.50" stroke="#087e78" stroke-width="1"/>
+<line x1="184.00" y1="122.06" x2="190.00" y2="122.06" stroke="#087e78" stroke-width="1"/>
+<circle cx="187.00" cy="125.78" r="4" fill="#087e78"/>
+<line x1="199.07" y1="163.87" x2="199.07" y2="145.31" stroke="#245e94" stroke-width="1.4"/>
+<line x1="196.07" y1="163.87" x2="202.07" y2="163.87" stroke="#245e94" stroke-width="1"/>
+<line x1="196.07" y1="145.31" x2="202.07" y2="145.31" stroke="#245e94" stroke-width="1"/>
+<circle cx="199.07" cy="154.59" r="4" fill="#245e94"/>
+<line x1="211.15" y1="156.36" x2="211.15" y2="143.16" stroke="#ba501f" stroke-width="1.4"/>
+<line x1="208.15" y1="156.36" x2="214.15" y2="156.36" stroke="#ba501f" stroke-width="1"/>
+<line x1="208.15" y1="143.16" x2="214.15" y2="143.16" stroke="#ba501f" stroke-width="1"/>
+<circle cx="211.15" cy="149.76" r="4" fill="#ba501f"/>
+<line x1="277.85" y1="170.21" x2="277.85" y2="148.02" stroke="#754c9a" stroke-width="1.4"/>
+<line x1="274.85" y1="170.21" x2="280.85" y2="170.21" stroke="#754c9a" stroke-width="1"/>
+<line x1="274.85" y1="148.02" x2="280.85" y2="148.02" stroke="#754c9a" stroke-width="1"/>
+<circle cx="277.85" cy="159.11" r="4" fill="#754c9a"/>
+<line x1="289.93" y1="196.92" x2="289.93" y2="180.14" stroke="#6b7688" stroke-width="1.4"/>
+<line x1="286.93" y1="196.92" x2="292.93" y2="196.92" stroke="#6b7688" stroke-width="1"/>
+<line x1="286.93" y1="180.14" x2="292.93" y2="180.14" stroke="#6b7688" stroke-width="1"/>
+<circle cx="289.93" cy="188.53" r="4" fill="#6b7688"/>
+<line x1="302.00" y1="178.88" x2="302.00" y2="154.74" stroke="#087e78" stroke-width="1.4"/>
+<line x1="299.00" y1="178.88" x2="305.00" y2="178.88" stroke="#087e78" stroke-width="1"/>
+<line x1="299.00" y1="154.74" x2="305.00" y2="154.74" stroke="#087e78" stroke-width="1"/>
+<circle cx="302.00" cy="166.81" r="4" fill="#087e78"/>
+<line x1="314.07" y1="217.64" x2="314.07" y2="196.52" stroke="#245e94" stroke-width="1.4"/>
+<line x1="311.07" y1="217.64" x2="317.07" y2="217.64" stroke="#245e94" stroke-width="1"/>
+<line x1="311.07" y1="196.52" x2="317.07" y2="196.52" stroke="#245e94" stroke-width="1"/>
+<circle cx="314.07" cy="207.08" r="4" fill="#245e94"/>
+<line x1="326.15" y1="211.37" x2="326.15" y2="193.14" stroke="#ba501f" stroke-width="1.4"/>
+<line x1="323.15" y1="211.37" x2="329.15" y2="211.37" stroke="#ba501f" stroke-width="1"/>
+<line x1="323.15" y1="193.14" x2="329.15" y2="193.14" stroke="#ba501f" stroke-width="1"/>
+<circle cx="326.15" cy="202.25" r="4" fill="#ba501f"/>
+<line x1="392.85" y1="236.57" x2="392.85" y2="222.84" stroke="#754c9a" stroke-width="1.4"/>
+<line x1="389.85" y1="236.57" x2="395.85" y2="236.57" stroke="#754c9a" stroke-width="1"/>
+<line x1="389.85" y1="222.84" x2="395.85" y2="222.84" stroke="#754c9a" stroke-width="1"/>
+<circle cx="392.85" cy="229.71" r="4" fill="#754c9a"/>
+<line x1="404.93" y1="238.67" x2="404.93" y2="220.74" stroke="#6b7688" stroke-width="1.4"/>
+<line x1="401.93" y1="238.67" x2="407.93" y2="238.67" stroke="#6b7688" stroke-width="1"/>
+<line x1="401.93" y1="220.74" x2="407.93" y2="220.74" stroke="#6b7688" stroke-width="1"/>
+<circle cx="404.93" cy="229.71" r="4" fill="#6b7688"/>
+<line x1="417.00" y1="233.35" x2="417.00" y2="223.95" stroke="#087e78" stroke-width="1.4"/>
+<line x1="414.00" y1="233.35" x2="420.00" y2="233.35" stroke="#087e78" stroke-width="1"/>
+<line x1="414.00" y1="223.95" x2="420.00" y2="223.95" stroke="#087e78" stroke-width="1"/>
+<circle cx="417.00" cy="228.65" r="4" fill="#087e78"/>
+<line x1="429.07" y1="236.00" x2="429.07" y2="225.52" stroke="#245e94" stroke-width="1.4"/>
+<line x1="426.07" y1="236.00" x2="432.07" y2="236.00" stroke="#245e94" stroke-width="1"/>
+<line x1="426.07" y1="225.52" x2="432.07" y2="225.52" stroke="#245e94" stroke-width="1"/>
+<circle cx="429.07" cy="230.76" r="4" fill="#245e94"/>
+<line x1="441.15" y1="239.35" x2="441.15" y2="222.47" stroke="#ba501f" stroke-width="1.4"/>
+<line x1="438.15" y1="239.35" x2="444.15" y2="239.35" stroke="#ba501f" stroke-width="1"/>
+<line x1="438.15" y1="222.47" x2="444.15" y2="222.47" stroke="#ba501f" stroke-width="1"/>
+<circle cx="441.15" cy="230.91" r="4" fill="#ba501f"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#754c9a"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Direct</text>
+<circle cx="81.40" cy="317.00" r="3" fill="#6b7688"/>
+<text x="89.40" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Fixed</text>
+<circle cx="124.90" cy="317.00" r="3" fill="#087e78"/>
+<text x="132.90" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Gain</text>
+<circle cx="163.50" cy="317.00" r="3" fill="#245e94"/>
+<text x="171.50" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Confidence</text>
+<circle cx="231.50" cy="317.00" r="3" fill="#ba501f"/>
+<text x="239.50" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Stability</text>
+</svg>

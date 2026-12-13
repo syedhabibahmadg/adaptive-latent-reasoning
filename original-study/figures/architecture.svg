@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Continuation control over a conditional path flow</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">One continuous trajectory per draw  |  The terminal decision decodes the endpoint only</text>
+<rect x="35" y="99" width="137" height="64" fill="#eaf1f8"/>
+<text x="103.50" y="124.00" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#152a3a">Observed increments</text>
+<text x="103.50" y="142.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">and noisy evidence</text>
+<rect x="212" y="99" width="137" height="64" fill="#eaf1f8"/>
+<text x="280.50" y="124.00" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#152a3a">Conditional flow</text>
+<text x="280.50" y="142.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">posterior + Euler step</text>
+<rect x="389" y="99" width="137" height="64" fill="#e7f3ee"/>
+<text x="457.50" y="124.00" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#152a3a">Continuation score</text>
+<text x="457.50" y="142.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">student ridge policy</text>
+<line x1="175.00" y1="131.00" x2="209.00" y2="131.00" stroke="#516779" stroke-width="1"/>
+<text x="205.00" y="134.00" font-family="Arial, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#516779">&gt;</text>
+<line x1="352.00" y1="131.00" x2="386.00" y2="131.00" stroke="#516779" stroke-width="1"/>
+<text x="382.00" y="134.00" font-family="Arial, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#516779">&gt;</text>
+<rect x="389" y="213" width="137" height="45" fill="#f2edf8"/>
+<text x="457.50" y="239.00" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#152a3a">Return endpoint</text>
+<line x1="458.00" y1="164.00" x2="458.00" y2="211.00" stroke="#516779" stroke-width="1"/>
+<text x="468.00" y="196.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">Stop or cap</text>
+<line x1="389.00" y1="154.00" x2="371.00" y2="154.00" stroke="#087e78" stroke-width="1"/>
+<line x1="371.00" y1="154.00" x2="371.00" y2="194.00" stroke="#087e78" stroke-width="1"/>
+<line x1="371.00" y1="194.00" x2="280.00" y2="194.00" stroke="#087e78" stroke-width="1"/>
+<line x1="280.00" y1="194.00" x2="280.00" y2="163.00" stroke="#087e78" stroke-width="1"/>
+<text x="292.00" y="210.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#087e78">Continue</text>
+<text x="34.00" y="295.00" font-family="Arial, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#516779">Offline: fit the controller on labeled full-rollout gains. Online: score only the current prefix.</text>
+</svg>

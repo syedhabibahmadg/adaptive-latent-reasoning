@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Continuation policy sensitivity and ablation</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">In-distribution test  |  Four-call validation target  |  Five-seed means</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">55</text>
+<line x1="72.00" y1="228.80" x2="532.00" y2="228.80" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="231.80" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">57</text>
+<line x1="72.00" y1="192.60" x2="532.00" y2="192.60" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="195.60" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">59</text>
+<line x1="72.00" y1="156.40" x2="532.00" y2="156.40" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="159.40" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">61</text>
+<line x1="72.00" y1="120.20" x2="532.00" y2="120.20" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="123.20" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">63</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">65</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">3</text>
+<text x="187.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">4</text>
+<text x="302.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">5</text>
+<text x="417.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">6</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">7</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Exact endpoint accuracy (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Realized mean flow evaluations</text>
+<circle cx="322.55" cy="160.62" r="5" fill="#087e78"/>
+<circle cx="295.71" cy="161.23" r="5" fill="#245e94"/>
+<circle cx="322.32" cy="163.64" r="5" fill="#ba501f"/>
+<circle cx="320.06" cy="170.28" r="5" fill="#754c9a"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#087e78"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Full, ridge 2</text>
+<circle cx="115.70" cy="317.00" r="3" fill="#245e94"/>
+<text x="123.70" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">No motion</text>
+<circle cx="178.80" cy="317.00" r="3" fill="#ba501f"/>
+<text x="186.80" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Ridge 0.2</text>
+<circle cx="241.90" cy="317.00" r="3" fill="#754c9a"/>
+<text x="249.90" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Ridge 20</text>
+</svg>
