@@ -1,0 +1,19 @@
+\subsection{Author-trained CODI GPT-2 on GSM8K}
+We also ran the published CODI GPT-2 checkpoint \cite{codi} after verifying the author's artifact SHA-256. A CPU PyTorch port of the authored forward computation uses the GPT-2 weights, merged LoRA adapters, trained latent projector, beginning/end-of-thought embeddings and greedy readout. The port uses FP32, the documented six-iteration configuration, and a 20-token answer cap. These diagnostic slices are not a full rerun of the authors' CUDA benchmark.
+At depth zero CODI achieved 22.5\%, and at the author-configured depth six it achieved 40.0\% on 40 GSM8K test questions. Standard gain reached 37.5\% at 2.10 latent positions and randomized gain reached 36.3\% at 1.99. This is a separate calibration on GSM8K training questions. Costs include trial answer decoding at visited prefixes and do not match the ARC restricted-choice readout.
+\begin{table}[t]\centering\small
+\caption{Published CODI GPT-2 weights, CPU forward port. The paired reference for $p$-values is fixed depth two.}
+\begin{columnfit}\begin{tabular}{lrrrr}\toprule
+Policy & Accuracy & Latent positions & Post-prompt pos. & Holm $p$ \\ \midrule
+Direct & 22.5\% & 0.00 & 14.22 & -- \\
+Fixed 2 & 37.5\% & 2.00 & 38.70 & -- \\
+Fixed 6 & 40.0\% & 6.00 & 67.70 & -- \\
+Gain & 37.5\% & 2.10 & 38.95 & 1.000 \\
+Gain, randomized & 36.3\% & 1.99 & 37.83 & 1.000 \\
+Confidence & 32.5\% & 2.05 & 38.85 & 1.000 \\
+Stability & 35.0\% & 1.82 & 35.85 & 1.000 \\
+\bottomrule\end{tabular}\end{columnfit}\end{table}
+
+Nine depth-six answers were repaired and two were damaged relative to depth zero. The depth-six contrast is 17.5 percentage points (95\% bootstrap interval 2.5 to 32.5; multiplicity-adjusted $p=0.196$ across six depths). This is evidence of a positive point estimate on a trained latent interface, with substantial uncertainty. Depth three reached 45.0\% as an exploratory prefix result; increasing depth further did not increase the measured accuracy on this slice.
+
+GSM8K gates transferred without retraining to 24 sampled MATH-500 questions. Direct, standard gain, randomized gain and fixed-six accuracy were 0.0\%, 0.0\%, 0.0\% and 8.3\%, respectively. The very small cross-task slice, short answer cap and strict symbolic matching make this transfer check descriptive.

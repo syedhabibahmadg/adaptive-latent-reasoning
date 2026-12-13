@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Direct and chain-of-thought text decoding</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">Qwen3, equal generation cap  |  Per-dataset sample sizes in the manuscript</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">0</text>
+<line x1="72.00" y1="228.80" x2="532.00" y2="228.80" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="231.80" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">20</text>
+<line x1="72.00" y1="192.60" x2="532.00" y2="192.60" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="195.60" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">40</text>
+<line x1="72.00" y1="156.40" x2="532.00" y2="156.40" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="159.40" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">60</text>
+<line x1="72.00" y1="120.20" x2="532.00" y2="120.20" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="123.20" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">80</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">100</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="164.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">GSM8K</text>
+<text x="256.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">MATH-500</text>
+<text x="348.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">ARC-Challenge</text>
+<text x="440.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Shortest path</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a"></text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Exact scored accuracy (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Held-out task</text>
+<rect x="141.2" y="135.28333333333333" width="18" height="129.71666666666667" fill="#245e94"/>
+<rect x="168.8" y="201.65" width="18" height="63.349999999999994" fill="#ba501f"/>
+<rect x="233.2" y="219.75" width="18" height="45.25" fill="#245e94"/>
+<circle cx="269.80" cy="265.00" r="2.5" fill="#ba501f"/>
+<rect x="325.20000000000005" y="129.25" width="18" height="135.75" fill="#245e94"/>
+<rect x="352.8" y="227.29166666666666" width="18" height="37.70833333333334" fill="#ba501f"/>
+<rect x="417.2" y="242.375" width="18" height="22.625" fill="#245e94"/>
+<circle cx="453.80" cy="265.00" r="2.5" fill="#ba501f"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#245e94"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Direct</text>
+<circle cx="81.40" cy="317.00" r="3" fill="#ba501f"/>
+<text x="89.40" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Chain of thought</text>
+</svg>

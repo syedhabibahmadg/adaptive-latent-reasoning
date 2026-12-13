@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="30.00" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#152a3a">Pretrained Qwen accuracy versus achieved compute</text>
+<text x="32.00" y="48.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#516779">100 ARC-Challenge test items  |  Same forward and probe schedule</text>
+<line x1="72.00" y1="265.00" x2="532.00" y2="265.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="268.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">60</text>
+<line x1="72.00" y1="219.75" x2="532.00" y2="219.75" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="222.75" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">65</text>
+<line x1="72.00" y1="174.50" x2="532.00" y2="174.50" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="177.50" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">70</text>
+<line x1="72.00" y1="129.25" x2="532.00" y2="129.25" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="132.25" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">75</text>
+<line x1="72.00" y1="84.00" x2="532.00" y2="84.00" stroke="#dbe4eb" stroke-width="1"/>
+<text x="64.00" y="87.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="end" fill="#152a3a">80</text>
+<text x="72.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">0</text>
+<text x="164.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">1</text>
+<text x="256.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">2</text>
+<text x="348.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">3</text>
+<text x="440.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">4</text>
+<text x="532.00" y="280.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">5</text>
+<text x="72.00" y="75.00" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="start" fill="#152a3a">Exact accuracy (%)</text>
+<text x="302.00" y="297.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#152a3a">Mean added continuous positions per question</text>
+<line x1="72.00" y1="174.50" x2="164.00" y2="165.45" stroke="#6b7688" stroke-width="1.7"/>
+<line x1="164.00" y1="165.45" x2="256.00" y2="165.45" stroke="#6b7688" stroke-width="1.7"/>
+<line x1="256.00" y1="165.45" x2="348.00" y2="174.50" stroke="#6b7688" stroke-width="1.7"/>
+<line x1="348.00" y1="174.50" x2="440.00" y2="183.55" stroke="#6b7688" stroke-width="1.7"/>
+<line x1="440.00" y1="183.55" x2="532.00" y2="201.65" stroke="#6b7688" stroke-width="1.7"/>
+<circle cx="72.00" cy="174.50" r="3.5" fill="#6b7688"/>
+<circle cx="164.00" cy="165.45" r="3.5" fill="#6b7688"/>
+<circle cx="256.00" cy="165.45" r="3.5" fill="#6b7688"/>
+<circle cx="348.00" cy="174.50" r="3.5" fill="#6b7688"/>
+<circle cx="440.00" cy="183.55" r="3.5" fill="#6b7688"/>
+<circle cx="532.00" cy="201.65" r="3.5" fill="#6b7688"/>
+<circle cx="483.24" cy="174.50" r="5" fill="#087e78"/>
+<circle cx="277.62" cy="174.50" r="5" fill="#754c9a"/>
+<circle cx="164.00" cy="183.55" r="5" fill="#245e94"/>
+<circle cx="224.72" cy="192.60" r="5" fill="#ba501f"/>
+<circle cx="33.00" cy="317.00" r="3" fill="#6b7688"/>
+<text x="41.00" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Fixed depth</text>
+<circle cx="105.90" cy="317.00" r="3" fill="#087e78"/>
+<text x="113.90" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Standard gain</text>
+<circle cx="188.60" cy="317.00" r="3" fill="#754c9a"/>
+<text x="196.60" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Randomized gain</text>
+<circle cx="281.10" cy="317.00" r="3" fill="#245e94"/>
+<text x="289.10" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Confidence</text>
+<circle cx="349.10" cy="317.00" r="3" fill="#ba501f"/>
+<text x="357.10" y="320.00" font-family="Arial, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#152a3a">Stability</text>
+</svg>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.aux
+*.bbl
+*.blg
+*.log
+*.synctex.gz
+Thumbs.db
